@@ -1,0 +1,20 @@
+= PROMPT_REPRISE — api-key-pool-plugin
+:session: 013
+:date: 2026-11-30
+:etat: OK — S-013 : canal dual (Maven Central + Gradle Plugin Portal), JitPack desactive, defaut `central`.
+:epic_actif: aucun (publication/maintenance)
+:epic_suivant: rien de bloquant ; verifier la propagation Central au besoin.
+
+== Etat (S-013, 2026-11-30)
+
+* Publication : **Maven Central + Gradle Plugin Portal**. JitPack abandonne comme
+  cible (implementation conservee mais **desactivee**).
+* Build : defaut de resolution `central` ; conventions `0.0.20` (Gradle 9.9.1) ;
+  BOM platform `0.0.140`.
+* Detail : Defaut central + conventions 0.0.20 ; api-key-pool 0.0.2 deja sur Central.
+
+== Rappels
+
+* Local = Build, Tests = CI (aucune suite lancee en local).
+* Rapport de session : `.agents/sessions/013-canal-dual-*.adoc`.
+* Gouvernance transverse : `AGENTS.adoc` (Publication canal dual, 2026-11-30).
