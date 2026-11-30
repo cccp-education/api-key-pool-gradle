@@ -7,7 +7,7 @@ cd "$ROOT/api-key-pool-plugin"
 
 job="${1:-}"
 # GBL-014 — publication channel (jitpack default until the Sonatype reset).
-channel="${CHANNEL:-jitpack}"
+channel="${CHANNEL:-central}"
 case "$job" in
   fast|test)
     ./gradlew ktlintCheck verifyChannel -Pchannel="$channel" --no-daemon --console=plain
