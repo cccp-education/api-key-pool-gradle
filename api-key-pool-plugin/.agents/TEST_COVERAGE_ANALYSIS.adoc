@@ -23,3 +23,7 @@ Pas de modification de code source. 66/66 PASS inchangé.
 == Prochaine étape
 
 Session 007 — APK-1 : Tests intégration multi-provider (Ollama, OpenAI, DeepSeek).
+
+== Session 013 (2026-11-30) — canal dual
+
+Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.
