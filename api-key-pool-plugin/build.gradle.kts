@@ -11,10 +11,6 @@ group = "education.cccp"
 version = "0.0.2"
 kotlin.jvmToolchain(JavaVersion.VERSION_25.ordinal)
 
-repositories {
-    mavenCentral()
-}
-
 dependencies {
     implementation(kotlin("stdlib-jdk8"))
 
