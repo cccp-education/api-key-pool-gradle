@@ -1,0 +1,34 @@
+= Session 014 — Adoption convention CNV-19 (clôture)
+:session: 014
+:date: 2026-12-01
+:type: maintenance / adoption cross-borough
+:statut: TERMINÉE
+
+== Mission
+Clôture de la session agentique de factorisation conventions (CNV-19) pour ce
+borough : pins `education.cccp.build.*` alignés `0.0.25`, suppression de la
+configuration manuelle redondante fournie par la convention.
+
+== Commits
+[source]
+----
+cc6875d refactor(conventions): drop redundant testLogging blocks (CNV-19.5b)
+35df214 build(conventions): adopt 0.0.25 (full exception format)
+7750d72 refactor(conventions): drop redundant repositories block (CNV-19.5)
+619ce2e refactor(conventions): POM name/description via publishingConventions (CNV-19.4)
+4bf84cd build(conventions): adopt conventions-plugin 0.0.23 (CNV-18)
+423070a build(gradle): wrapper 9.9.3 + conventions-plugin 0.0.22
+155c2b8 build: adopt conventions-plugin 0.0.21 (default channel central)
+6a658c9 build: bump conventions to 0.0.20 (Gradle 9.9.1 alignment, central default)
+8d66f6a build: pin the conventions shim on 0.0.19 (GBL-014-4)
+eca77a6 build(conventions): pin shim 0.0.17 (no v prefix) — CNV-17
+cafca8c build: resolve the conventions plugins via the JitPack tag 0.0.16 (Gradle 9.9.1 guard)
+466333d build(conventions): bump education.cccp.build plugins to 0.0.14
+----
+
+== Gates
+`help` + `ktlintKotlinScriptCheck` VERTS ; CI du commit poussé. Local = Build,
+Tests = CI.
+
+== Suite
+Aucune action dédiée ; surveiller `auditConventionsAdoption` à chaque release.
