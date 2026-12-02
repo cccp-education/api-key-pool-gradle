@@ -39,6 +39,8 @@ publishingConventions {
     // repository, never to the organization root (classified "unreachable_repo").
     website = "https://github.com/cccp-education/api-key-pool-gradle"
     vcsUrl = "https://github.com/cccp-education/api-key-pool-gradle.git"
+    pomName = "ApiKeyPool"
+    pomDescription = "N0 shared library — LLM API key pool with rotation, quota tracking, and audit logging."
 }
 
 java {
@@ -50,10 +52,6 @@ publishing {
     publications {
         create<MavenPublication>("maven") {
             from(components["java"])
-            pom {
-                name.set("ApiKeyPool")
-                description.set("N0 shared library — LLM API key pool with rotation, quota tracking, and audit logging.")
-            }
         }
     }
     repositories {
