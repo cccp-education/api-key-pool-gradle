@@ -5,7 +5,7 @@ plugins {
 
 group = "education.cccp"
 version = libs.versions.api.key.pool.get()
-kotlin.jvmToolchain(JavaVersion.VERSION_25.ordinal)
+kotlin.jvmToolchain(25)
 
 repositories {
     mavenLocal()
@@ -13,7 +13,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.cccp-education:api-key-pool-gradle:0.0.1")
+    implementation("education.cccp:api-key-pool:0.0.2")
     implementation(kotlin("stdlib-jdk8"))
 }
 
