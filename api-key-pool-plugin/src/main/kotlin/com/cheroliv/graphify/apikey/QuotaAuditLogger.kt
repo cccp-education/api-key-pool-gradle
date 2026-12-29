@@ -5,12 +5,12 @@ import graphify.apikey.AuditEventType
 import graphify.apikey.AuditLogEntry
 import java.time.LocalDateTime
 
-class QuotaAuditLogger(
+public class QuotaAuditLogger(
     private val enabled: Boolean = true,
 ) {
     private val logs = mutableListOf<AuditLogEntry>()
 
-    fun logUsage(
+    public fun logUsage(
         entry: ApiKeyEntry,
         usageCount: Long,
     ) {
@@ -32,7 +32,7 @@ class QuotaAuditLogger(
         )
     }
 
-    fun logQuotaExceeded(
+    public fun logQuotaExceeded(
         entry: ApiKeyEntry,
         usageCount: Long,
     ) {
@@ -54,7 +54,7 @@ class QuotaAuditLogger(
         )
     }
 
-    fun logReset(
+    public fun logReset(
         entryId: String,
         resetCount: Int,
         isManual: Boolean,
@@ -75,7 +75,7 @@ class QuotaAuditLogger(
         )
     }
 
-    fun logRotation(
+    public fun logRotation(
         fromEntry: ApiKeyEntry,
         toEntry: ApiKeyEntry,
         reason: String,
@@ -98,13 +98,13 @@ class QuotaAuditLogger(
         )
     }
 
-    fun getLogs(): List<AuditLogEntry> = logs.toList()
+    public fun getLogs(): List<AuditLogEntry> = logs.toList()
 
-    fun getLogsForEntry(entryId: String): List<AuditLogEntry> = logs.filter { it.entryId == entryId }
+    public fun getLogsForEntry(entryId: String): List<AuditLogEntry> = logs.filter { it.entryId == entryId }
 
-    fun getLogsByType(eventType: AuditEventType): List<AuditLogEntry> = logs.filter { it.eventType == eventType }
+    public fun getLogsByType(eventType: AuditEventType): List<AuditLogEntry> = logs.filter { it.eventType == eventType }
 
-    fun logInfo(
+    public fun logInfo(
         provider: Provider,
         message: String,
     ) {
@@ -121,7 +121,7 @@ class QuotaAuditLogger(
         )
     }
 
-    fun logError(
+    public fun logError(
         provider: Provider,
         message: String,
         error: Throwable? = null,
@@ -139,9 +139,9 @@ class QuotaAuditLogger(
         )
     }
 
-    fun clear() {
+    public fun clear() {
         logs.clear()
     }
 
-    fun getLogCount(): Int = logs.size
+    public fun getLogCount(): Int = logs.size
 }

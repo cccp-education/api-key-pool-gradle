@@ -1,0 +1,263 @@
+public final class com/cheroliv/graphify/apikey/ApiKeyPool {
+	public fun <init> (Ljava/util/List;Lcom/cheroliv/graphify/apikey/RotationStrategy;ZZZ)V
+	public synthetic fun <init> (Ljava/util/List;Lcom/cheroliv/graphify/apikey/RotationStrategy;ZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAllKeys ()Ljava/util/List;
+	public final fun getAuditLogger ()Lcom/cheroliv/graphify/apikey/QuotaAuditLogger;
+	public final fun getAuditLogs ()Ljava/util/List;
+	public final fun getNextKey ()Lgraphify/apikey/ApiKeyEntry;
+	public final fun getResetManager ()Lcom/cheroliv/graphify/apikey/QuotaResetManager;
+	public final fun getTracker ()Lcom/cheroliv/graphify/apikey/QuotaTracker;
+	public final fun getUsageCount (Ljava/lang/String;)J
+	public final fun getUsagePercentage (Lgraphify/apikey/ApiKeyEntry;)D
+	public final fun isFallbackEnabled ()Z
+	public final fun isQuotaExceeded (Lgraphify/apikey/ApiKeyEntry;)Z
+	public final fun manualReset (Ljava/lang/String;)V
+	public final fun resetUsageCounts ()V
+	public final fun size ()I
+}
+
+public final class com/cheroliv/graphify/apikey/Provider : java/lang/Enum {
+	public static final field ANTHROPIC Lcom/cheroliv/graphify/apikey/Provider;
+	public static final field DEEPSEEK Lcom/cheroliv/graphify/apikey/Provider;
+	public static final field GITHUB Lcom/cheroliv/graphify/apikey/Provider;
+	public static final field GOOGLE Lcom/cheroliv/graphify/apikey/Provider;
+	public static final field GROK Lcom/cheroliv/graphify/apikey/Provider;
+	public static final field GROQ Lcom/cheroliv/graphify/apikey/Provider;
+	public static final field HUGGINGFACE Lcom/cheroliv/graphify/apikey/Provider;
+	public static final field MISTRAL Lcom/cheroliv/graphify/apikey/Provider;
+	public static final field OLLAMA Lcom/cheroliv/graphify/apikey/Provider;
+	public static final field OPENAI Lcom/cheroliv/graphify/apikey/Provider;
+	public static final field UNKNOWN Lcom/cheroliv/graphify/apikey/Provider;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/cheroliv/graphify/apikey/Provider;
+	public static fun values ()[Lcom/cheroliv/graphify/apikey/Provider;
+}
+
+public final class com/cheroliv/graphify/apikey/QuotaAuditLogger {
+	public fun <init> ()V
+	public fun <init> (Z)V
+	public synthetic fun <init> (ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun clear ()V
+	public final fun getLogCount ()I
+	public final fun getLogs ()Ljava/util/List;
+	public final fun getLogsByType (Lgraphify/apikey/AuditEventType;)Ljava/util/List;
+	public final fun getLogsForEntry (Ljava/lang/String;)Ljava/util/List;
+	public final fun logError (Lcom/cheroliv/graphify/apikey/Provider;Ljava/lang/String;Ljava/lang/Throwable;)V
+	public static synthetic fun logError$default (Lcom/cheroliv/graphify/apikey/QuotaAuditLogger;Lcom/cheroliv/graphify/apikey/Provider;Ljava/lang/String;Ljava/lang/Throwable;ILjava/lang/Object;)V
+	public final fun logInfo (Lcom/cheroliv/graphify/apikey/Provider;Ljava/lang/String;)V
+	public final fun logQuotaExceeded (Lgraphify/apikey/ApiKeyEntry;J)V
+	public final fun logReset (Ljava/lang/String;IZ)V
+	public final fun logRotation (Lgraphify/apikey/ApiKeyEntry;Lgraphify/apikey/ApiKeyEntry;Ljava/lang/String;)V
+	public final fun logUsage (Lgraphify/apikey/ApiKeyEntry;J)V
+}
+
+public final class com/cheroliv/graphify/apikey/QuotaResetManager {
+	public fun <init> (Lcom/cheroliv/graphify/apikey/QuotaTracker;Z)V
+	public synthetic fun <init> (Lcom/cheroliv/graphify/apikey/QuotaTracker;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun checkAndReset (Lgraphify/apikey/ApiKeyEntry;)Z
+	public final fun getLastReset (Ljava/lang/String;)Ljava/time/LocalDateTime;
+	public final fun getResetCount (Ljava/lang/String;)I
+	public final fun manualReset (Ljava/lang/String;)V
+	public final fun resetAll ()V
+}
+
+public final class com/cheroliv/graphify/apikey/QuotaTracker {
+	public fun <init> ()V
+	public final fun getUsage (Ljava/lang/String;)J
+	public final fun getUsagePercentage (Lgraphify/apikey/ApiKeyEntry;)D
+	public final fun isQuotaExceeded (Lgraphify/apikey/ApiKeyEntry;)Z
+	public final fun reset (Ljava/lang/String;)V
+	public final fun resetAll ()V
+	public final fun trackUsage (Ljava/lang/String;)V
+}
+
+public final class com/cheroliv/graphify/apikey/RateLimitHeadersParser {
+	public static final field INSTANCE Lcom/cheroliv/graphify/apikey/RateLimitHeadersParser;
+	public final fun parse (Ljava/util/Map;)Lcom/cheroliv/graphify/apikey/RateLimitInfo;
+}
+
+public final class com/cheroliv/graphify/apikey/RateLimitInfo {
+	public fun <init> ()V
+	public fun <init> (JJLjava/lang/Long;Ljava/lang/Long;)V
+	public synthetic fun <init> (JJLjava/lang/Long;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()J
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun component4 ()Ljava/lang/Long;
+	public final fun copy (JJLjava/lang/Long;Ljava/lang/Long;)Lcom/cheroliv/graphify/apikey/RateLimitInfo;
+	public static synthetic fun copy$default (Lcom/cheroliv/graphify/apikey/RateLimitInfo;JJLjava/lang/Long;Ljava/lang/Long;ILjava/lang/Object;)Lcom/cheroliv/graphify/apikey/RateLimitInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLimit ()J
+	public final fun getRemaining ()J
+	public final fun getResetEpochSeconds ()Ljava/lang/Long;
+	public final fun getRetryAfterSeconds ()Ljava/lang/Long;
+	public final fun getUsagePercent ()D
+	public fun hashCode ()I
+	public final fun isExhausted ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/cheroliv/graphify/apikey/RotationStrategy : java/lang/Enum {
+	public static final field LEAST_USED Lcom/cheroliv/graphify/apikey/RotationStrategy;
+	public static final field ROUND_ROBIN Lcom/cheroliv/graphify/apikey/RotationStrategy;
+	public static final field SMART Lcom/cheroliv/graphify/apikey/RotationStrategy;
+	public static final field WEIGHTED Lcom/cheroliv/graphify/apikey/RotationStrategy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/cheroliv/graphify/apikey/RotationStrategy;
+	public static fun values ()[Lcom/cheroliv/graphify/apikey/RotationStrategy;
+}
+
+public final class com/cheroliv/graphify/apikey/ServiceType : java/lang/Enum {
+	public static final field CHAT_COMPLETION Lcom/cheroliv/graphify/apikey/ServiceType;
+	public static final field CODE_GENERATION Lcom/cheroliv/graphify/apikey/ServiceType;
+	public static final field CUSTOM Lcom/cheroliv/graphify/apikey/ServiceType;
+	public static final field EMBEDDINGS Lcom/cheroliv/graphify/apikey/ServiceType;
+	public static final field IMAGE_GENERATION Lcom/cheroliv/graphify/apikey/ServiceType;
+	public static final field SPEECH_TO_TEXT Lcom/cheroliv/graphify/apikey/ServiceType;
+	public static final field TEXT_GENERATION Lcom/cheroliv/graphify/apikey/ServiceType;
+	public static final field TEXT_TO_SPEECH Lcom/cheroliv/graphify/apikey/ServiceType;
+	public static final field TRANSLATION Lcom/cheroliv/graphify/apikey/ServiceType;
+	public static final field VISION Lcom/cheroliv/graphify/apikey/ServiceType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/cheroliv/graphify/apikey/ServiceType;
+	public static fun values ()[Lcom/cheroliv/graphify/apikey/ServiceType;
+}
+
+public final class graphify/apikey/ApiKeyEntry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/cheroliv/graphify/apikey/Provider;Ljava/util/List;Ljava/time/LocalDateTime;Lgraphify/apikey/QuotaConfig;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/cheroliv/graphify/apikey/Provider;Ljava/util/List;Ljava/time/LocalDateTime;Lgraphify/apikey/QuotaConfig;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Lcom/cheroliv/graphify/apikey/Provider;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/time/LocalDateTime;
+	public final fun component8 ()Lgraphify/apikey/QuotaConfig;
+	public final fun component9 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/cheroliv/graphify/apikey/Provider;Ljava/util/List;Ljava/time/LocalDateTime;Lgraphify/apikey/QuotaConfig;Ljava/util/Map;)Lgraphify/apikey/ApiKeyEntry;
+	public static synthetic fun copy$default (Lgraphify/apikey/ApiKeyEntry;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/cheroliv/graphify/apikey/Provider;Ljava/util/List;Ljava/time/LocalDateTime;Lgraphify/apikey/QuotaConfig;Ljava/util/Map;ILjava/lang/Object;)Lgraphify/apikey/ApiKeyEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEmail ()Ljava/lang/String;
+	public final fun getExpirationDate ()Ljava/time/LocalDateTime;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getKeyRef ()Ljava/lang/String;
+	public final fun getMetadata ()Ljava/util/Map;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getProvider ()Lcom/cheroliv/graphify/apikey/Provider;
+	public final fun getQuota ()Lgraphify/apikey/QuotaConfig;
+	public final fun getServices ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class graphify/apikey/ApiKeyPoolConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/cheroliv/graphify/apikey/RotationStrategy;ZZLjava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/cheroliv/graphify/apikey/RotationStrategy;ZZLjava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcom/cheroliv/graphify/apikey/RotationStrategy;
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcom/cheroliv/graphify/apikey/RotationStrategy;ZZLjava/util/Map;)Lgraphify/apikey/ApiKeyPoolConfig;
+	public static synthetic fun copy$default (Lgraphify/apikey/ApiKeyPoolConfig;Ljava/lang/String;Ljava/lang/String;Lcom/cheroliv/graphify/apikey/RotationStrategy;ZZLjava/util/Map;ILjava/lang/Object;)Lgraphify/apikey/ApiKeyPoolConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuditEnabled ()Z
+	public final fun getFallbackEnabled ()Z
+	public final fun getPoolName ()Ljava/lang/String;
+	public final fun getProviders ()Ljava/util/Map;
+	public final fun getRotationStrategy ()Lcom/cheroliv/graphify/apikey/RotationStrategy;
+	public final fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class graphify/apikey/AuditEventType : java/lang/Enum {
+	public static final field AUTO_RESET Lgraphify/apikey/AuditEventType;
+	public static final field ERROR Lgraphify/apikey/AuditEventType;
+	public static final field INFO Lgraphify/apikey/AuditEventType;
+	public static final field MANUAL_RESET Lgraphify/apikey/AuditEventType;
+	public static final field QUOTA_EXCEEDED Lgraphify/apikey/AuditEventType;
+	public static final field ROTATION Lgraphify/apikey/AuditEventType;
+	public static final field USAGE Lgraphify/apikey/AuditEventType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lgraphify/apikey/AuditEventType;
+	public static fun values ()[Lgraphify/apikey/AuditEventType;
+}
+
+public final class graphify/apikey/AuditLogEntry {
+	public fun <init> (Ljava/time/LocalDateTime;Lgraphify/apikey/AuditEventType;Ljava/lang/String;Lcom/cheroliv/graphify/apikey/Provider;Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/time/LocalDateTime;Lgraphify/apikey/AuditEventType;Ljava/lang/String;Lcom/cheroliv/graphify/apikey/Provider;Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/time/LocalDateTime;
+	public final fun component2 ()Lgraphify/apikey/AuditEventType;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lcom/cheroliv/graphify/apikey/Provider;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/util/Map;
+	public final fun copy (Ljava/time/LocalDateTime;Lgraphify/apikey/AuditEventType;Ljava/lang/String;Lcom/cheroliv/graphify/apikey/Provider;Ljava/lang/String;Ljava/util/Map;)Lgraphify/apikey/AuditLogEntry;
+	public static synthetic fun copy$default (Lgraphify/apikey/AuditLogEntry;Ljava/time/LocalDateTime;Lgraphify/apikey/AuditEventType;Ljava/lang/String;Lcom/cheroliv/graphify/apikey/Provider;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lgraphify/apikey/AuditLogEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetails ()Ljava/util/Map;
+	public final fun getEntryId ()Ljava/lang/String;
+	public final fun getEventType ()Lgraphify/apikey/AuditEventType;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getProvider ()Lcom/cheroliv/graphify/apikey/Provider;
+	public final fun getTimestamp ()Ljava/time/LocalDateTime;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class graphify/apikey/QuotaConfig {
+	public fun <init> ()V
+	public fun <init> (Lgraphify/apikey/QuotaType;JJILjava/time/LocalDateTime;Ljava/time/LocalDateTime;Lgraphify/apikey/ResetPolicy;Ljava/time/LocalDateTime;)V
+	public synthetic fun <init> (Lgraphify/apikey/QuotaType;JJILjava/time/LocalDateTime;Ljava/time/LocalDateTime;Lgraphify/apikey/ResetPolicy;Ljava/time/LocalDateTime;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lgraphify/apikey/QuotaType;
+	public final fun component2 ()J
+	public final fun component3 ()J
+	public final fun component4 ()I
+	public final fun component5 ()Ljava/time/LocalDateTime;
+	public final fun component6 ()Ljava/time/LocalDateTime;
+	public final fun component7 ()Lgraphify/apikey/ResetPolicy;
+	public final fun component8 ()Ljava/time/LocalDateTime;
+	public final fun copy (Lgraphify/apikey/QuotaType;JJILjava/time/LocalDateTime;Ljava/time/LocalDateTime;Lgraphify/apikey/ResetPolicy;Ljava/time/LocalDateTime;)Lgraphify/apikey/QuotaConfig;
+	public static synthetic fun copy$default (Lgraphify/apikey/QuotaConfig;Lgraphify/apikey/QuotaType;JJILjava/time/LocalDateTime;Ljava/time/LocalDateTime;Lgraphify/apikey/ResetPolicy;Ljava/time/LocalDateTime;ILjava/lang/Object;)Lgraphify/apikey/QuotaConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConsumedValue ()J
+	public final fun getLastManualSync ()Ljava/time/LocalDateTime;
+	public final fun getLimitType ()Lgraphify/apikey/QuotaType;
+	public final fun getLimitValue ()J
+	public final fun getPeriodEnd ()Ljava/time/LocalDateTime;
+	public final fun getPeriodStart ()Ljava/time/LocalDateTime;
+	public final fun getResetPolicy ()Lgraphify/apikey/ResetPolicy;
+	public final fun getThresholdPercent ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class graphify/apikey/QuotaType : java/lang/Enum {
+	public static final field CUSTOM Lgraphify/apikey/QuotaType;
+	public static final field DAILY Lgraphify/apikey/QuotaType;
+	public static final field HOURLY Lgraphify/apikey/QuotaType;
+	public static final field MINUTE Lgraphify/apikey/QuotaType;
+	public static final field MONTHLY Lgraphify/apikey/QuotaType;
+	public static final field REQUESTS Lgraphify/apikey/QuotaType;
+	public static final field TOKENS Lgraphify/apikey/QuotaType;
+	public static final field WEEKLY Lgraphify/apikey/QuotaType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lgraphify/apikey/QuotaType;
+	public static fun values ()[Lgraphify/apikey/QuotaType;
+}
+
+public final class graphify/apikey/ResetPolicy : java/lang/Enum {
+	public static final field DAILY Lgraphify/apikey/ResetPolicy;
+	public static final field MANUAL Lgraphify/apikey/ResetPolicy;
+	public static final field MONTHLY Lgraphify/apikey/ResetPolicy;
+	public static final field NEVER Lgraphify/apikey/ResetPolicy;
+	public static final field WEEKLY Lgraphify/apikey/ResetPolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lgraphify/apikey/ResetPolicy;
+	public static fun values ()[Lgraphify/apikey/ResetPolicy;
+}
+

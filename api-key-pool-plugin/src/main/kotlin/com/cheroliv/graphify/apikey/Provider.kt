@@ -1,6 +1,6 @@
 package com.cheroliv.graphify.apikey
 
-enum class Provider {
+public enum class Provider {
     GOOGLE,
     HUGGINGFACE,
     GROQ,
@@ -14,7 +14,7 @@ enum class Provider {
     UNKNOWN,
 }
 
-enum class ServiceType {
+public enum class ServiceType {
     TEXT_GENERATION,
     IMAGE_GENERATION,
     CODE_GENERATION,
@@ -27,7 +27,7 @@ enum class ServiceType {
     CUSTOM,
 }
 
-enum class RotationStrategy {
+public enum class RotationStrategy {
     ROUND_ROBIN,
     WEIGHTED,
     LEAST_USED,

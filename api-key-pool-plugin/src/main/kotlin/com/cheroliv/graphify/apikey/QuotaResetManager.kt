@@ -4,14 +4,14 @@ import graphify.apikey.ApiKeyEntry
 import graphify.apikey.ResetPolicy
 import java.time.LocalDateTime
 
-class QuotaResetManager(
+public class QuotaResetManager(
     private val tracker: QuotaTracker,
     private val autoResetEnabled: Boolean = true,
 ) {
     private val resetTimestamps = mutableMapOf<String, LocalDateTime>()
     private val resetCounts = mutableMapOf<String, Int>()
 
-    fun checkAndReset(entry: ApiKeyEntry): Boolean {
+    public fun checkAndReset(entry: ApiKeyEntry): Boolean {
         if (!autoResetEnabled) {
             return false
         }
@@ -50,15 +50,15 @@ class QuotaResetManager(
         return false
     }
 
-    fun manualReset(entryId: String) {
+    public fun manualReset(entryId: String) {
         tracker.reset(entryId)
         resetTimestamps[entryId] = LocalDateTime.now()
         resetCounts[entryId] = (resetCounts[entryId] ?: 0) + 1
     }
 
-    fun getResetCount(entryId: String): Int = resetCounts[entryId] ?: 0
+    public fun getResetCount(entryId: String): Int = resetCounts[entryId] ?: 0
 
-    fun getLastReset(entryId: String): LocalDateTime? = resetTimestamps[entryId]
+    public fun getLastReset(entryId: String): LocalDateTime? = resetTimestamps[entryId]
 
     private fun shouldResetDaily(entryId: String): Boolean {
         val lastReset = resetTimestamps[entryId]
@@ -103,7 +103,7 @@ class QuotaResetManager(
         resetCounts[entryId] = (resetCounts[entryId] ?: 0) + 1
     }
 
-    fun resetAll() {
+    public fun resetAll() {
         tracker.resetAll()
         resetTimestamps.clear()
         resetCounts.clear()

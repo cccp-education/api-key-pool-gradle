@@ -3,7 +3,7 @@ package com.cheroliv.graphify.apikey
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 
-data class RateLimitInfo(
+public data class RateLimitInfo(
     val limit: Long = -1,
     val remaining: Long = -1,
     val resetEpochSeconds: Long? = null,
@@ -18,7 +18,7 @@ data class RateLimitInfo(
     }
 }
 
-object RateLimitHeadersParser {
+public object RateLimitHeadersParser {
     private val standardLimitKeys =
         setOf(
             "x-ratelimit-limit",
@@ -43,7 +43,7 @@ object RateLimitHeadersParser {
             "x-ds-ratelimit-reset",
         )
 
-    fun parse(headers: Map<String, String>): RateLimitInfo {
+    public fun parse(headers: Map<String, String>): RateLimitInfo {
         val lowerHeaders = headers.mapKeys { it.key.lowercase() }
 
         val limit =

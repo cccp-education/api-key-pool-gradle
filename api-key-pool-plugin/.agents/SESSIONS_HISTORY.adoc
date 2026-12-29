@@ -88,3 +88,15 @@ locaux : aucun (`compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
 `.agents/sessions/016-cnv-21-5-workspace-settings-plugin.adoc`.
 
 CI manuelle `lint.yml` run `52462364201` (commit `c3db197`) : ✅ success.
+
+== Session 017 — CNV-21-4 : convention `quality` (2026-12-29)
+
+Convention gelée `education.cccp.build.quality` (conventions `0.0.57`) appliquée
+`api-key-pool-plugin/build.gradle.kts` : explicit API strict (`public` explicite
+sur les 7 fichiers `src/main/kotlin`), `allWarningsAsErrors` (aucun warning),
+`abiValidation()` (`api/api-key-pool.api` généré), dependency locking
+(`gradle.lockfile` + `settings-gradle.lockfile`). Vérifs locales (Local = Build) :
+`compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `checkKotlinAbi` VERTS.
+`functionalTest` et `validatePlugins` absents (librairie pure N0). Aucun bump,
+aucune publication, `surface consommateur modifiée ? non`. Rapport
+`.agents/sessions/017-cnv-21-4-quality-adoption.adoc`.

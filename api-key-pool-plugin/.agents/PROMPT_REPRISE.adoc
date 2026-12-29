@@ -1,25 +1,28 @@
 = PROMPT_REPRISE — api-key-pool-plugin
-:session: 017
+:session: 018
 :date: 2026-12-29
-:etat: CNV-21-5 TERMINE — conventions 0.0.57 + settings plugin `education.cccp.build.workspace`
+:etat: CNV-21-4 TERMINE — convention gelee `education.cccp.build.quality` (explicit API, ABI, locking)
 :epic_actif: aucun (maintenance)
-:epic_suivant: rien de bloquant ; CI manuelle `lint.yml` run 52462364201 verte (c3db197).
+:epic_suivant: rien de bloquant ; CI manuelle `lint.yml` verte (a completer apres declenchement).
 
-== Etat (S-016, 2026-12-29)
+== Etat (S-017, 2026-12-29)
 
-* `settings.gradle.kts` migre vers `education.cccp.build.workspace:0.0.57` :
-  `workspaceConventions { catalogVersion = "0.0.268"; jitpackCatalogVersion =
-  "0.0.136"; jitpackConventionsVersion = "0.0.19"; projectName = "api-key-pool" }`.
-* `build.gradle.kts` : plugins conventions `.publishing` / `.lint` sans version,
-  `org.jetbrains.kotlin.jvm` sans version (classpath settings).
+* `build.gradle.kts` : `id("education.cccp.build.quality")` ajoute aux plugins
+  `.publishing` et `.lint` (conventions 0.0.57, ids sans version).
+* Explicit API strict : visibilite `public` explicite sur les declarations
+  publiques des 7 fichiers `src/main/kotlin` ; aucun changement de comportement.
+* `api/api-key-pool.api` genere par `updateKotlinAbi` et commite.
+* `gradle.lockfile` + `settings-gradle.lockfile` generes par
+  `dependencies --write-locks` et commites.
 * Version publiee inchangee `0.0.2` ; aucun bump, aucune publication.
 * Preuves locales : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
-  `verifyChannel -Pchannel=central` VERTS (Local = Build).
+  `checkKotlinAbi` VERTS (Local = Build). `functionalTest` absent,
+  `validatePlugins` absent (librairie pure N0).
 * `surface consommateur modifiee ? non`.
 
 == Rappels
 
 * Local = Build, Tests = CI (aucune suite lancee en local).
 * CI manuelle : `gh workflow run lint.yml --repo cccp-education/api-key-pool-gradle`.
-* Rapport de session : `.agents/sessions/016-cnv-21-5-workspace-settings-plugin.adoc`.
+* Rapport de session : `.agents/sessions/017-cnv-21-4-quality-adoption.adoc`.
 * Gouvernance transverse : `AGENTS.adoc` (Publication canal dual, 2026-11-30).

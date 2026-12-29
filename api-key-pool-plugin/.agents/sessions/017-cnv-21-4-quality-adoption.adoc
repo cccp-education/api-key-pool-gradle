@@ -1,0 +1,50 @@
+= Session 017 — CNV-21-4 : adoption de la convention gelée `education.cccp.build.quality`
+:session: 017
+:date: 2026-12-29
+:statut: ✅ TERMINÉ — build-only, aucun test modifié, aucun bump, aucune publication
+:pilote: bureau-gradle (session 009)
+
+== Contexte
+
+Cadrage `CADRAGE_CNV_21_4_QUALITY.adoc` : appliquer la convention gelée
+`education.cccp.build.quality` (conventions `0.0.57`) déjà déclarée sans version
+sur le classpath settings (session 016). La convention active
+`allWarningsAsErrors`, explicit API strict sur `compileKotlin`, `abiValidation()`
+et `dependencyLocking.lockAllConfigurations()` dès que `org.jetbrains.kotlin.jvm`
+et `java` sont présents (c'est le cas via `java-library` + Kotlin JVM).
+
+== Fait
+
+* `api-key-pool-plugin/build.gradle.kts` : ajout de
+  `id("education.cccp.build.quality")` dans `plugins {}` (aucun autre changement).
+* Explicit API strict (`src/main/kotlin`) : ajout de la visibilité `public`
+  explicite sur les classes, objets, énumérations et fonctions publiques des
+  7 fichiers source (`ApiKeyPool`, `Provider`, `QuotaAuditLogger`,
+  `QuotaResetManager`, `QuotaTracker`, `RateLimitHeadersParser`, `Models`).
+  Aucun changement de comportement, aucun type implicite restant.
+* `api/api-key-pool.api` généré par `./gradlew updateKotlinAbi` et commité.
+* `gradle.lockfile` et `settings-gradle.lockfile` générés par
+  `./gradlew dependencies --write-locks` (settings lockfile créé dans le même run,
+  aucun `help --write-locks` nécessaire).
+* Aucun warning de compilation Kotlin (`allWarningsAsErrors` actif sur `main`
+  et `test`) : zéro correction de warning nécessaire.
+
+== Vérifs locales (Local = Build, aucun test local)
+
+----
+./gradlew compileKotlin compileTestKotlin ktlintCheck checkKotlinAbi
+BUILD SUCCESSFUL in 23s
+----
+
+* `functionalTest` : source set absent (aucun répertoire `src/functionalTest`).
+* `validatePlugins` : absent (librairie pure N0, pas de `gradle-plugin` — la
+  tâche n'est pas enregistrée).
+* Aucun `test`/`check`/`build` local, aucune publication, aucun tag, aucun bump.
+* `surface consommateur modifiée ? non` (aucune surface API retirée ou modifiée,
+  seules les visibilités explicites sont ajoutées).
+
+== CI
+
+Workflow `workflow_dispatch` : `.github/workflows/lint.yml` (input `note` seul).
+Commande : `gh workflow run lint.yml --repo cccp-education/api-key-pool-gradle`.
+Run : à compléter après déclenchement.

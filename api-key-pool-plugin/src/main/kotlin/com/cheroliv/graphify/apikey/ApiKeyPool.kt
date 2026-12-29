@@ -11,7 +11,7 @@ import java.util.concurrent.atomic.AtomicInteger
  * stale index and hand the same port to two workers — which would pile load on
  * one instance while the rest of the pool idles.
  */
-class ApiKeyPool(
+public class ApiKeyPool(
     private val entries: List<ApiKeyEntry>,
     private val rotationStrategy: RotationStrategy = RotationStrategy.ROUND_ROBIN,
     private val fallbackEnabled: Boolean = true,
@@ -29,7 +29,7 @@ class ApiKeyPool(
         }
     }
 
-    fun getNextKey(): ApiKeyEntry {
+    public fun getNextKey(): ApiKeyEntry {
         if (entries.isEmpty()) {
             throw IllegalStateException("API Key Pool is empty")
         }
@@ -107,32 +107,32 @@ class ApiKeyPool(
         return topCandidates.last()
     }
 
-    fun isQuotaExceeded(entry: ApiKeyEntry): Boolean = tracker.isQuotaExceeded(entry)
+    public fun isQuotaExceeded(entry: ApiKeyEntry): Boolean = tracker.isQuotaExceeded(entry)
 
-    fun getAllKeys(): List<ApiKeyEntry> = entries
+    public fun getAllKeys(): List<ApiKeyEntry> = entries
 
-    fun size(): Int = entries.size
+    public fun size(): Int = entries.size
 
-    fun isFallbackEnabled(): Boolean = fallbackEnabled
+    public fun isFallbackEnabled(): Boolean = fallbackEnabled
 
-    fun resetUsageCounts() {
+    public fun resetUsageCounts() {
         tracker.resetAll()
     }
 
-    fun getUsageCount(entryId: String): Long = tracker.getUsage(entryId)
+    public fun getUsageCount(entryId: String): Long = tracker.getUsage(entryId)
 
-    fun getTracker(): QuotaTracker = tracker
+    public fun getTracker(): QuotaTracker = tracker
 
-    fun getResetManager(): QuotaResetManager = resetManager
+    public fun getResetManager(): QuotaResetManager = resetManager
 
-    fun getAuditLogger(): QuotaAuditLogger = auditLogger
+    public fun getAuditLogger(): QuotaAuditLogger = auditLogger
 
-    fun getUsagePercentage(entry: ApiKeyEntry): Double = tracker.getUsagePercentage(entry)
+    public fun getUsagePercentage(entry: ApiKeyEntry): Double = tracker.getUsagePercentage(entry)
 
-    fun manualReset(entryId: String) {
+    public fun manualReset(entryId: String) {
         resetManager.manualReset(entryId)
         auditLogger.logReset(entryId, resetManager.getResetCount(entryId), true)
     }
 
-    fun getAuditLogs(): List<AuditLogEntry> = auditLogger.getLogs()
+    public fun getAuditLogs(): List<AuditLogEntry> = auditLogger.getLogs()
 }

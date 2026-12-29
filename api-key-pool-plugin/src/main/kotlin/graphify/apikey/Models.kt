@@ -5,7 +5,7 @@ import com.cheroliv.graphify.apikey.RotationStrategy
 import com.cheroliv.graphify.apikey.ServiceType
 import java.time.LocalDateTime
 
-data class ApiKeyEntry(
+public data class ApiKeyEntry(
     val id: String,
     val email: String,
     val name: String,
@@ -17,7 +17,7 @@ data class ApiKeyEntry(
     val metadata: Map<String, String> = emptyMap(),
 )
 
-data class QuotaConfig(
+public data class QuotaConfig(
     val limitType: QuotaType = QuotaType.REQUESTS,
     val limitValue: Long = 1000,
     val consumedValue: Long = 0,
@@ -28,7 +28,7 @@ data class QuotaConfig(
     val lastManualSync: LocalDateTime? = null,
 )
 
-data class ApiKeyPoolConfig(
+public data class ApiKeyPoolConfig(
     val version: String = "1.0",
     val poolName: String = "default",
     val rotationStrategy: RotationStrategy = RotationStrategy.ROUND_ROBIN,
@@ -37,7 +37,7 @@ data class ApiKeyPoolConfig(
     val providers: Map<Provider, List<ApiKeyEntry>> = emptyMap(),
 )
 
-enum class QuotaType {
+public enum class QuotaType {
     REQUESTS,
     TOKENS,
     DAILY,
@@ -48,7 +48,7 @@ enum class QuotaType {
     CUSTOM,
 }
 
-enum class ResetPolicy {
+public enum class ResetPolicy {
     DAILY,
     WEEKLY,
     MONTHLY,
@@ -56,7 +56,7 @@ enum class ResetPolicy {
     MANUAL,
 }
 
-data class AuditLogEntry(
+public data class AuditLogEntry(
     val timestamp: LocalDateTime,
     val eventType: AuditEventType,
     val entryId: String,
@@ -65,7 +65,7 @@ data class AuditLogEntry(
     val details: Map<String, String> = emptyMap(),
 )
 
-enum class AuditEventType {
+public enum class AuditEventType {
     USAGE,
     QUOTA_EXCEEDED,
     AUTO_RESET,

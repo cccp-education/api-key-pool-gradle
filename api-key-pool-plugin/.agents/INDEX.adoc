@@ -8,9 +8,9 @@ _Ontologie spatiale_ : voir `configuration/.agents/AGENT_GOVERNANCE.adoc`
 _Création gouvernance_ : 2026-05-12 (Session 000 — Bootstrap)
 _Derniere mise a jour_ : 2026-11-15 (Session 012 — **GBL-014-5** canal conditionnel (`-Pchannel`, défaut `jitpack`) racine + sous-build, **GBL-014-4** shim `conventions-plugin 0.0.19`, **GBL-013-10** `checkout@v7` + `setup-gradle@v6` + image `cccp-ci-base@sha256:03ead378…` Node 26.13.1 ; CI `Lint` verte — `43660576312`, `43670873099`, `43685754025`, `43690066771`. Rapport `.agents/sessions/012-gbl-014-5-channel-rollout.adoc`.)
 _Derniere mise a jour_ : 2026-11-13 (Session 009 — CNV-17 : JitPack **canal unique** des artefacts publics ; shim `conventions-plugin:0.0.17`, coordonnée `com.github.cccp-education:api-key-pool-gradle:0.0.2`.)
-_Session terminee_ : 016 — CNV-21-5 (conventions `0.0.57` + settings plugin `education.cccp.build.workspace`, catalogue `0.0.268`) ✅ TERMINE
-_Session en cours_ : 017 — (dormant, maintenance)
-_Derniere mise a jour_ : 2026-12-29 (Session 016 — CNV-21-5 : `settings.gradle.kts` migré vers `education.cccp.build.workspace:0.0.57`, plugins conventions sans version, compiles + ktlint + `verifyChannel` VERTS, aucun bump. Rapport `.agents/sessions/016-cnv-21-5-workspace-settings-plugin.adoc`.)
+_Session terminee_ : 017 — CNV-21-4 (convention gelée `education.cccp.build.quality` : explicit API, ABI, locking) ✅ TERMINE
+_Session en cours_ : 018 — (dormant, maintenance)
+_Derniere mise a jour_ : 2026-12-29 (Session 017 — CNV-21-4 : `education.cccp.build.quality` appliquée (`public` explicite sur 7 fichiers, `allWarningsAsErrors`, `api/api-key-pool.api`, `gradle.lockfile` + `settings-gradle.lockfile`) ; `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `checkKotlinAbi` VERTS, aucun bump. Rapport `.agents/sessions/017-cnv-21-4-quality-adoption.adoc`.)
 
 '''
 == RÈGLES ABSOLUES (résumé)
@@ -77,6 +77,7 @@ Total : ~295 lignes Kotlin, compilable ✅, publishToMavenLocal ✅
 
 |===
 | # | Date | Type | Sujet | Score
+| 017 | 2026-12-29 | build | CNV-21-4 — convention `education.cccp.build.quality` : explicit API (`public` sur 7 fichiers), `allWarningsAsErrors`, `api/api-key-pool.api`, lockfiles ; compiles + ktlint + `checkKotlinAbi` VERTS | ✅ TERMINE
 | 016 | 2026-12-29 | build | CNV-21-5 — adoption conventions 0.0.57 + settings plugin `education.cccp.build.workspace`, catalogue `ws` 0.0.268, ids sans version, compiles + ktlint + verifyChannel VERTS | ✅ TERMINE
 | 008 | 2026-07-03 | dev | CNV-6 Migration — convention plugins education.cccp.build.* v0.0.1 appliquées, -47 lignes, compileKotlin SUCCESS | ✅ TERMINE
 | 007 | 2026-06-13 | feat | Liquidation N0 — APK-1 (DEEPSEEK + 6 tests multi-provider) + APK-2 (RateLimitHeadersParser + 15 tests) + APK-3 (WEIGHTED + SMART rotation + 10 tests) + PUB-2.2. 104/104 PASS. | 9/10
@@ -159,3 +160,15 @@ Vérifs locales (Local = Build) : `compileKotlin`, `compileTestKotlin`,
 publication. Rapport `.agents/sessions/016-cnv-21-5-workspace-settings-plugin.adoc`.
 
 CI manuelle `lint.yml` run `52462364201` (commit `c3db197`) : ✅ success.
+
+== Session 017 — CNV-21-4 : convention `education.cccp.build.quality` (2026-12-29)
+
+`id("education.cccp.build.quality")` ajouté au `build.gradle.kts` (conventions
+0.0.57). Explicit API strict : visibilité `public` explicite sur les déclarations
+publiques des 7 fichiers `src/main/kotlin` (aucun changement de comportement).
+`allWarningsAsErrors` actif (`main` + `test`, zéro warning). `api/api-key-pool.api`
+généré (`updateKotlinAbi`) ; `gradle.lockfile` + `settings-gradle.lockfile`
+générés (`dependencies --write-locks`). Vérifs locales (Local = Build) :
+`compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `checkKotlinAbi` VERTS ;
+`functionalTest` et `validatePlugins` absents (librairie pure N0). Aucun bump,
+aucune publication. Rapport `.agents/sessions/017-cnv-21-4-quality-adoption.adoc`.

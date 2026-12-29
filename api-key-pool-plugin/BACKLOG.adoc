@@ -2,6 +2,13 @@
 :toc:
 
 
+== ✅ CNV-21-4 — Adoption convention gelée `education.cccp.build.quality` (TERMINÉ S-017, 2026-12-29)
+
+* Cadré : `.agents/CADRAGE_CNV_21_4_QUALITY.adoc`.
+* Périmètre : `api-key-pool-plugin` — convention `education.cccp.build.quality` (0.0.57) : `allWarningsAsErrors`, explicit API strict, `abiValidation()`, dependency locking.
+* Livrables : `build.gradle.kts`, explicit API `src/main/kotlin`, `api/*.api`, `gradle.lockfile`, `settings-gradle.lockfile`, clôture session.
+* Priorité : P1 (pilote `bureau-gradle` session 009).
+
 == ✅ CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (TERMINÉ S-016, 2026-12-29)
 
 * Cadré : `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`.

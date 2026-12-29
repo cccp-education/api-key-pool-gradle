@@ -5,6 +5,8 @@ plugins {
     id("education.cccp.build.publishing")
     // LINT-ADOPT-13 (S-336) — static analysis gate (ktlint in `check`).
     id("education.cccp.build.lint")
+    // CNV-21-4 — frozen quality convention (explicit API, ABI, locking).
+    id("education.cccp.build.quality")
 }
 
 group = "education.cccp"

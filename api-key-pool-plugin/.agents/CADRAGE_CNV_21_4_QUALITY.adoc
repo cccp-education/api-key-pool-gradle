@@ -1,0 +1,50 @@
+= Cadrage CNV-21-4 — Adoption de la convention gelée `education.cccp.build.quality`
+:date: 2026-12-29
+:statut: 🟡 PLANIFIÉ
+:epic: CNV-21 (conventions over configuration) — vague 2
+:borough: api-key-pool-gradle
+:plugin: api-key-pool-plugin
+:pilote: bureau-gradle (session 009)
+
+== Contexte
+
+Le borough `api-key-pool-gradle` a adopté en session 016 le settings plugin
+`education.cccp.build.workspace` (conventions `0.0.57`, catalogue `0.0.268`) et
+déclare ses plugins conventions sans version. La convention gelée
+`education.cccp.build.quality` (CNV-21-4, conventions `0.0.57`) n'est pas encore
+appliquée : le build ne porte ni `allWarningsAsErrors`, ni explicit API strict,
+ni validation ABI, ni dependency locking.
+
+Le pilote `bureau-gradle` (session 009) a livré le patron : ajout de
+`id("education.cccp.build.quality")` dans `plugins {}`, correction de l'explicit
+API, génération de `api/*.api` (`updateKotlinAbi`) et des lockfiles
+(`dependencies --write-locks` + `settings-gradle.lockfile`).
+
+== Objectif
+
+. Ajouter `id("education.cccp.build.quality")` dans `api-key-pool-plugin/build.gradle.kts`
+  (`plugins {}`) — la convention s'active sur `org.jetbrains.kotlin.jvm` et `java`,
+  tous deux présents (`java-library` + `org.jetbrains.kotlin.jvm`).
+. Corriger l'explicit API strict sur `compileKotlin` (`src/main/kotlin`) :
+  visibilité `public` explicite et types de retour / types de propriété explicites.
+. Corriger tous les warnings (`allWarningsAsErrors` sur toutes les compilations
+  Kotlin, `main` + `test`).
+. Générer `api/api-key-pool-plugin.api` via `./gradlew updateKotlinAbi` et le
+  commiter.
+. Générer `gradle.lockfile` et `settings-gradle.lockfile` via
+  `./gradlew dependencies --write-locks` (et `help --write-locks` si nécessaire).
+. Vérifs locales (Local = Build, AUCUN test local) : `compileKotlin`,
+  `compileTestKotlin`, `ktlintCheck`, `checkKotlinAbi` VERTS ; `validatePlugins`
+  absent (librairie pure N0, pas de `gradle-plugin`).
+. Déclencher la CI manuelle `lint.yml` (`workflow_dispatch`) et consigner le run.
+. Clôture session 017 (8 étapes) : rapport, `PROMPT_REPRISE.adoc`, `.agents/INDEX.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`, `.agents/TEST_COVERAGE_ANALYSIS.adoc`, archive
+  mensuelle, backlog synchronisé, ligne « surface consommateur modifiée ? non ».
+. Commit/push conventionnel autorisé (repo public) ; aucun bump/publication/tag.
+
+== Critères d'acceptation
+
+* `education.cccp.build.quality` appliquée, compiles + ktlint + `checkKotlinAbi` VERTS.
+* `api/*.api`, `gradle.lockfile`, `settings-gradle.lockfile` commités.
+* Aucun test local exécuté ; zéro secret ; aucun bump/publication/tag.
+* CI manuelle verte, arbre propre.

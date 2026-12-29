@@ -27,3 +27,10 @@ Session 007 — APK-1 : Tests intégration multi-provider (Ollama, OpenAI, DeepS
 == Session 013 (2026-11-30) — canal dual
 
 Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.
+
+== Session 017 (2026-12-29) — CNV-21-4 convention `quality`
+
+Aucun test modifié. Explicit API strict ajouté sur `src/main/kotlin` (visibilité
+`public` explicite, zéro changement de comportement) ; `allWarningsAsErrors`
+actif sur `main` + `test` (aucun warning). `api/api-key-pool.api` généré.
+Preuve = CI (`lint.yml`), aucun test local.
