@@ -8,8 +8,9 @@ _Ontologie spatiale_ : voir `configuration/.agents/AGENT_GOVERNANCE.adoc`
 _Création gouvernance_ : 2026-05-12 (Session 000 — Bootstrap)
 _Derniere mise a jour_ : 2026-11-15 (Session 012 — **GBL-014-5** canal conditionnel (`-Pchannel`, défaut `jitpack`) racine + sous-build, **GBL-014-4** shim `conventions-plugin 0.0.19`, **GBL-013-10** `checkout@v7` + `setup-gradle@v6` + image `cccp-ci-base@sha256:03ead378…` Node 26.13.1 ; CI `Lint` verte — `43660576312`, `43670873099`, `43685754025`, `43690066771`. Rapport `.agents/sessions/012-gbl-014-5-channel-rollout.adoc`.)
 _Derniere mise a jour_ : 2026-11-13 (Session 009 — CNV-17 : JitPack **canal unique** des artefacts publics ; shim `conventions-plugin:0.0.17`, coordonnée `com.github.cccp-education:api-key-pool-gradle:0.0.2`.)
-_Session terminee_ : 012 — GBL-014-5 / GBL-014-4 / GBL-013-10 (canal dual + Node LTS) ✅ TERMINE
-_Session en cours_ : 013 — (dormant, maintenance)
+_Session terminee_ : 016 — CNV-21-5 (conventions `0.0.57` + settings plugin `education.cccp.build.workspace`, catalogue `0.0.268`) ✅ TERMINE
+_Session en cours_ : 017 — (dormant, maintenance)
+_Derniere mise a jour_ : 2026-12-29 (Session 016 — CNV-21-5 : `settings.gradle.kts` migré vers `education.cccp.build.workspace:0.0.57`, plugins conventions sans version, compiles + ktlint + `verifyChannel` VERTS, aucun bump. Rapport `.agents/sessions/016-cnv-21-5-workspace-settings-plugin.adoc`.)
 
 '''
 == RÈGLES ABSOLUES (résumé)
@@ -76,6 +77,7 @@ Total : ~295 lignes Kotlin, compilable ✅, publishToMavenLocal ✅
 
 |===
 | # | Date | Type | Sujet | Score
+| 016 | 2026-12-29 | build | CNV-21-5 — adoption conventions 0.0.57 + settings plugin `education.cccp.build.workspace`, catalogue `ws` 0.0.268, ids sans version, compiles + ktlint + verifyChannel VERTS | ✅ TERMINE
 | 008 | 2026-07-03 | dev | CNV-6 Migration — convention plugins education.cccp.build.* v0.0.1 appliquées, -47 lignes, compileKotlin SUCCESS | ✅ TERMINE
 | 007 | 2026-06-13 | feat | Liquidation N0 — APK-1 (DEEPSEEK + 6 tests multi-provider) + APK-2 (RateLimitHeadersParser + 15 tests) + APK-3 (WEIGHTED + SMART rotation + 10 tests) + PUB-2.2. 104/104 PASS. | 9/10
 | 006 | 2026-06-11 | ops | Vérification publication Maven Central 0.0.1 — confirmée active, aucun changement | 8/10
@@ -145,3 +147,13 @@ Central/Portal retirés. Zéro code. Rapport
 Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut `central`. Rapports : `.agents/sessions/`.
 
 _session terminee_ : 014 — Adoption convention CNV-19 (pins `0.0.25`, config manuelle supprimée). Rapport `api-key-pool-gradle/api-key-pool-plugin/.agents/sessions/014-conventions-adoption.adoc`.
+
+== Session 016 — CNV-21-5 : conventions 0.0.57 + settings plugin `build.workspace` (2026-12-29)
+
+`settings.gradle.kts` migré vers `education.cccp.build.workspace:0.0.57`
+(`workspaceConventions` catalogue `0.0.268`, JitPack `0.0.136`, conventions
+`0.0.19`, `projectName = "api-key-pool"`). Plugins conventions `.publishing` /
+`.lint` et `org.jetbrains.kotlin.jvm` sans version (classpath settings).
+Vérifs locales (Local = Build) : `compileKotlin`, `compileTestKotlin`,
+`ktlintCheck`, `verifyChannel -Pchannel=central` VERTS. Aucun bump, aucune
+publication. Rapport `.agents/sessions/016-cnv-21-5-workspace-settings-plugin.adoc`.

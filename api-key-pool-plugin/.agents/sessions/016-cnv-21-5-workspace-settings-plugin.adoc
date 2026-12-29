@@ -1,0 +1,50 @@
+= Session 016 — CNV-21-5 : adoption conventions 0.0.57 + settings plugin `education.cccp.build.workspace`
+:session: 016
+:date: 2026-12-29
+:statut: ✅ TERMINÉ — build-only, aucun test modifié, aucun bump, aucune publication
+
+== Contexte
+
+Cadrage `CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc` : migrer
+`api-key-pool-plugin/settings.gradle.kts` du canal/DRM/ws/shim manuels vers le
+settings plugin partagé `education.cccp.build.workspace` (conventions `0.0.57`)
+et déclarer les plugins conventions sans version (classpath settings).
+
+== Fait
+
+* `api-key-pool-plugin/settings.gradle.kts` :
+  * bootstrap `pluginManagement` (`mavenLocal`, `mavenCentral`, `gradlePluginPortal`) ;
+  * plugins `foojay-resolver-convention:1.0.0`, `nmcp.settings:1.5.0`,
+    `education.cccp.build.workspace:0.0.57` ;
+  * bloc `nmcpSettings` tolérant conservé (credentials optionnels) ;
+  * `workspaceConventions { catalogVersion = "0.0.268"; jitpackCatalogVersion = "0.0.136";
+    jitpackConventionsVersion = "0.0.19"; projectName = "api-key-pool" }` ;
+  * suppression du canal, des dépôts DRM, du catalogue `ws`, du shim `useModule`
+    et de `rootProject.name` (délégués au plugin).
+* `api-key-pool-plugin/build.gradle.kts` :
+  * `alias(libs.plugins.kotlin.jvm)` → `id("org.jetbrains.kotlin.jvm")` sans version
+    (embarqué sur le classpath settings via conventions) ;
+  * `education.cccp.build.publishing` et `education.cccp.build.lint` déclarés
+    **sans version** (classpath settings, conventions `0.0.57`) ;
+  * `java-library`, `maven-publish`, bloc `publishingConventions` et dépendances
+    conservés ; version `0.0.2` inchangée.
+* Aucune garde locale lisant `settings.gradle.kts` (aucune dans `src/`).
+* Racine consommateur (`api-key-pool-gradle/settings.gradle.kts`) laissée en
+  l'état : build autonome dogfood, pas un multi-projet du sous-build.
+
+== Vérifs locales (Local = Build, aucun test local)
+
+----
+./gradlew compileKotlin compileTestKotlin ktlintCheck verifyChannel -Pchannel=central
+BUILD SUCCESSFUL in 45s
+CHANNEL OK: settings.gradle.kts is consistent with channel=central
+----
+
+`validatePlugins` absent (librairie pure N0, pas de plugin Gradle). Aucun
+`test`/`check`/`build` local, aucune publication, aucun tag, aucun bump.
+`surface consommateur modifiée ? non`.
+
+== CI
+
+Workflow `workflow_dispatch` : `.github/workflows/lint.yml`.
+Commande : `gh workflow run lint.yml --repo cccp-education/api-key-pool-gradle`.

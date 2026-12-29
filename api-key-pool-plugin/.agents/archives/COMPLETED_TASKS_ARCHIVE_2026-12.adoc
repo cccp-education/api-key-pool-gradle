@@ -3,3 +3,15 @@
 
 * Pins `education.cccp.build.*` → `0.0.25` ; config manuelle redondante supprimée.
 * `help` + ktlint VERTS ; CI poussée. Rapport `api-key-pool-gradle/api-key-pool-plugin/.agents/sessions/014-conventions-adoption.adoc`.
+
+== Session 015 — 2026-12-17 — CI de validation en manuel (vague S-430)
+
+* `.github/workflows/lint.yml` : déclencheur `workflow_dispatch` seul.
+* Config-only, aucun code métier modifié. Rapport `.agents/sessions/015-ci-manuelle.adoc`.
+
+== Session 016 — 2026-12-29 — CNV-21-5 : conventions 0.0.57 + settings plugin `build.workspace`
+
+* `settings.gradle.kts` migré vers `education.cccp.build.workspace:0.0.57` (`workspaceConventions` catalogue `0.0.268`, JitPack `0.0.136`, conventions `0.0.19`, `projectName = "api-key-pool"`).
+* Plugins conventions `.publishing` / `.lint` et `org.jetbrains.kotlin.jvm` déclarés sans version (classpath settings).
+* Vérifs locales (Local = Build) : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `verifyChannel -Pchannel=central` VERTS. Aucun bump, aucune publication, surface consommateur non modifiée.
+* Rapport `.agents/sessions/016-cnv-21-5-workspace-settings-plugin.adoc`.
