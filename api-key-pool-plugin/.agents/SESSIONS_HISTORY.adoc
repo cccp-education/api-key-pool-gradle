@@ -86,3 +86,5 @@ locaux : aucun (`compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
 `verifyChannel -Pchannel=central` VERTS). Aucun bump, aucune publication,
 `surface consommateur modifiée ? non`. Rapport
 `.agents/sessions/016-cnv-21-5-workspace-settings-plugin.adoc`.
+
+CI manuelle `lint.yml` run `52462364201` (commit `c3db197`) : ✅ success.

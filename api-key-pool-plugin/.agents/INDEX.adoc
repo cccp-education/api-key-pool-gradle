@@ -157,3 +157,5 @@ _session terminee_ : 014 — Adoption convention CNV-19 (pins `0.0.25`, config m
 Vérifs locales (Local = Build) : `compileKotlin`, `compileTestKotlin`,
 `ktlintCheck`, `verifyChannel -Pchannel=central` VERTS. Aucun bump, aucune
 publication. Rapport `.agents/sessions/016-cnv-21-5-workspace-settings-plugin.adoc`.
+
+CI manuelle `lint.yml` run `52462364201` (commit `c3db197`) : ✅ success.

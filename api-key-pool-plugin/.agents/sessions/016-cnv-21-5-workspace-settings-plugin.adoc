@@ -48,3 +48,4 @@ CHANNEL OK: settings.gradle.kts is consistent with channel=central
 
 Workflow `workflow_dispatch` : `.github/workflows/lint.yml`.
 Commande : `gh workflow run lint.yml --repo cccp-education/api-key-pool-gradle`.
+Run `52462364201` (commit `c3db197`, branche `main`) : **✅ success** (`Lint (ktlint)` 1m0s).
