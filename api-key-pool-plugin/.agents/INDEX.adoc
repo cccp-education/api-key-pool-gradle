@@ -172,3 +172,5 @@ générés (`dependencies --write-locks`). Vérifs locales (Local = Build) :
 `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `checkKotlinAbi` VERTS ;
 `functionalTest` et `validatePlugins` absents (librairie pure N0). Aucun bump,
 aucune publication. Rapport `.agents/sessions/017-cnv-21-4-quality-adoption.adoc`.
+
+CI manuelle `lint.yml` run `52467585437` (commit `7e318fd`) : ✅ success.

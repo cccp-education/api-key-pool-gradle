@@ -47,4 +47,4 @@ BUILD SUCCESSFUL in 23s
 
 Workflow `workflow_dispatch` : `.github/workflows/lint.yml` (input `note` seul).
 Commande : `gh workflow run lint.yml --repo cccp-education/api-key-pool-gradle`.
-Run : à compléter après déclenchement.
+Run `52467585437` (commit `7e318fd`, branche `main`) : ✅ success (`Lint (ktlint)` 41s).

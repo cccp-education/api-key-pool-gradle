@@ -3,7 +3,7 @@
 :date: 2026-12-29
 :etat: CNV-21-4 TERMINE — convention gelee `education.cccp.build.quality` (explicit API, ABI, locking)
 :epic_actif: aucun (maintenance)
-:epic_suivant: rien de bloquant ; CI manuelle `lint.yml` verte (a completer apres declenchement).
+:epic_suivant: rien de bloquant ; CI manuelle `lint.yml` run 52467585437 (7e318fd) verte.
 
 == Etat (S-017, 2026-12-29)
 
