@@ -23,3 +23,9 @@
 * Vérifs locales (Local = Build) : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `checkKotlinAbi` VERTS. Aucun bump, aucune publication, surface consommateur non modifiée.
 * Rapport `.agents/sessions/017-cnv-21-4-quality-adoption.adoc`.
 * CI manuelle `lint.yml` run `52467585437` (commit `7e318fd`) : ✅ success.
+
+== Session 018 — 2026-12-30 — CNV-25 : Central Portal (nmcp) centralized via conventions 0.0.61
+
+* `settings.gradle.kts` : `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `nmcp.settings` local, `globalProps`, `nmcpSettings` retirés ; `workspaceConventions` inchangé.
+* Gates locales : compiles + `ktlintCheck` + `checkKotlinAbi` + `verifyCentralPortalCentralized` (0 finding) VERTS ; aucun bump/publication/tag ; surface consommateur non modifiée.
+* Rapport `.agents/sessions/018-nmcp-centralized-rollout.adoc`.

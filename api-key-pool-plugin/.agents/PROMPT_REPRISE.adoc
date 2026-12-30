@@ -1,9 +1,19 @@
 = PROMPT_REPRISE — api-key-pool-plugin
-:session: 018
-:date: 2026-12-29
-:etat: CNV-21-4 TERMINE — convention gelee `education.cccp.build.quality` (explicit API, ABI, locking)
+:session: 019
+:date: 2026-12-30
+:etat: ✅ S-018 — CNV-25 : Central Portal (nmcp) centralized via conventions 0.0.61 ; gates locales VERTS ; aucune publication.
 :epic_actif: aucun (maintenance)
-:epic_suivant: rien de bloquant ; CI manuelle `lint.yml` run 52467585437 (7e318fd) verte.
+:epic_suivant: rien de bloquant ; CI manuelle `lint.yml` à consigner.
+
+== Session 018 — CNV-25 : Central Portal (nmcp) centralized (2026-12-30)
+
+* `settings.gradle.kts` : `id("com.gradleup.nmcp.settings")` retiré, blocs `globalProps` et
+  `nmcpSettings { centralPortal { ... } }` retirés, `education.cccp.build.workspace`
+  `0.0.57 → 0.0.61` ; `workspaceConventions` inchangé (catalogue `0.0.268`).
+* Gates locales : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `checkKotlinAbi`,
+  `verifyCentralPortalCentralized` VERTS (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`).
+* Aucun bump/publication/tag ; surface consommateur modifiée ? **non**.
+* Rapport `.agents/sessions/018-nmcp-centralized-rollout.adoc`.
 
 == Etat (S-017, 2026-12-29)
 

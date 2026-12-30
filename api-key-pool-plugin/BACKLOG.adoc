@@ -15,3 +15,9 @@
 * Périmètre : `api-key-pool-plugin` — settings plugin `education.cccp.build.workspace` 0.0.57, catalogue/BOM `0.0.268`, ids conventions sans version, gardes alignées, clôture session.
 * Livré : settings migré, build plugins sans version, compiles + ktlint + verifyChannel VERTS, CI manuelle `lint.yml`. Rapport `.agents/sessions/016-cnv-21-5-workspace-settings-plugin.adoc`.
 * Priorité : P1 (généralisation CNV-21-4 ; vague 2 après les 10 boroughs CNV-21-2).
+
+== ✅ CNV-25 — Central Portal / nmcp centralized via settings plugin `build.workspace` 0.0.61 (TERMINÉ S-018, 2026-12-30)
+
+* Périmètre : `api-key-pool-plugin/settings.gradle.kts` — retrait `id("com.gradleup.nmcp.settings").version("1.5.0")`, `globalProps`, `nmcpSettings { ... }` ; settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions` inchangé.
+* Livré : gates locales (`compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `checkKotlinAbi`, `verifyCentralPortalCentralized` 0 finding) ; aucun bump/publication/tag ; surface consommateur non modifiée.
+* Rapport `.agents/sessions/018-nmcp-centralized-rollout.adoc`.
