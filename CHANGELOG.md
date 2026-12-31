@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Adoption of the `education.cccp.build.borough.library` convention facade
+  (CNV-27 rollout): `library`, `quality`, `lint` and `kover` are composed
+  through a single plugin id; `publishing` and `hygiene` remain explicit, and
+  `hygieneConventions` stays unchanged.
+- Refreshed dependency locks (`gradle.lockfile`) for `library`-convention test
+  dependencies and the `workspace-bom 0.0.278` platform (junit 5.12.2,
+  assertj 3.27.7).
+
 ### Added
 
 - Adoption of the `education.cccp.build.hygiene` convention (CNV-HYG-3 rollout)
