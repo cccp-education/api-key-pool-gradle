@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Durable activation of `verifyNoGuardDuplication` guard.
 - Adoption of the `education.cccp.build.borough.library` convention facade
   (CNV-27 rollout): `library`, `quality`, `lint` and `kover` are composed
   through a single plugin id; `publishing` and `hygiene` remain explicit, and
