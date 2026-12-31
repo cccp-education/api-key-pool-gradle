@@ -29,3 +29,9 @@
 * `settings.gradle.kts` : `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `nmcp.settings` local, `globalProps`, `nmcpSettings` retirés ; `workspaceConventions` inchangé.
 * Gates locales : compiles + `ktlintCheck` + `checkKotlinAbi` + `verifyCentralPortalCentralized` (0 finding) VERTS ; aucun bump/publication/tag ; surface consommateur non modifiée.
 * Rapport `.agents/sessions/018-nmcp-centralized-rollout.adoc`.
+
+== Session 019 — 2026-12-31 — CNV-HYG-3 rollout (hygiène par substitution source)
+
+* `includeBuild` conditionnel + `hygiene` (`actionsPinned`/`changelog`/`evals`) ; `CHANGELOG.md` racine ; action `checkout-conventions-source` ; `lint.yml` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
+* Gates locales VERTES (`ACTIONS PIN OK: 2 file(s), 5 uses scanned, 0 warning(s)`, `CHANGELOG OK`, `EVALS OK`) ; aucun bump/publication/tag/train ; surface consommateur **non**.
+* Rapport `.agents/sessions/019-cnv-hyg-3-source-rollout.adoc`.
