@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Re-pinned workspace catalogue to 0.0.281 and conventions workspace plugin to 0.0.62; locks refreshed.
 - Durable activation of `verifyNoGuardDuplication` guard.
 - Adoption of the `education.cccp.build.borough.library` convention facade
   (CNV-27 rollout): `library`, `quality`, `lint` and `kover` are composed
