@@ -113,3 +113,8 @@ inchangé (catalogue `0.0.268`). Gates locales : `compileKotlin`, `compileTestKo
 `ktlintCheck`, `checkKotlinAbi`, `verifyCentralPortalCentralized` (`CENTRAL PORTAL
 CENTRALIZATION OK: 1 settings file(s) analyzed`) VERTS. Aucun bump/publication/tag ;
 surface consommateur non modifiée. Rapport `.agents/sessions/018-nmcp-centralized-rollout.adoc`.
+
+== Session 020 — 2026-12-31
+
+Titre:: Rollout catalogue workspace 0.0.281 + settings plugin 0.0.62
+Catalogue `0.0.281` + settings plugin `education.cccp.build.workspace` `0.0.62` ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`) ; `verifyWorkspaceBomPin` (`WORKSPACE BOM PIN OK: expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; compiles VERTS ; CI verte ; aucun bump/publication/tag ; surface consommateur **non** modifiée. Rapport `.agents/sessions/020-rollout-bom-0.0.281.adoc`.
