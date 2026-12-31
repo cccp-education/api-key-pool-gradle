@@ -21,3 +21,8 @@
 * Périmètre : `api-key-pool-plugin/settings.gradle.kts` — retrait `id("com.gradleup.nmcp.settings").version("1.5.0")`, `globalProps`, `nmcpSettings { ... }` ; settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions` inchangé.
 * Livré : gates locales (`compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `checkKotlinAbi`, `verifyCentralPortalCentralized` 0 finding) ; aucun bump/publication/tag ; surface consommateur non modifiée.
 * Rapport `.agents/sessions/018-nmcp-centralized-rollout.adoc`.
+
+== ✅ CNV-HYG-3 rollout — `education.cccp.build.hygiene` par substitution source (TERMINÉ session 019 — 2026-12-31)
+
+* `includeBuild` conditionnel ; `hygiene` (`actionsPinned`/`changelog`/`evals`) ; `CHANGELOG.md` racine ; action `checkout-conventions-source` ; `lint.yml` SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
+* **CI `52877774097` verte** ; aucun bump/publication/tag/train ; surface consommateur **non**. Rapport `.agents/sessions/019-cnv-hyg-3-source-rollout.adoc`.
