@@ -1,3 +1,5 @@
+import build.workspace.WorkspaceCatalogCoordinates
+
 plugins {
     // CNV-27 — ergonomic borough facade: library, quality, lint and kover
     // composed from the conventions source tree.
@@ -28,7 +30,18 @@ group = "education.cccp"
 version = "0.0.2"
 kotlin.jvmToolchain(25)
 
+// PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
+val workspaceBomPlatform: String =
+    WorkspaceCatalogCoordinates.workspaceBomNotation(
+        providers.gradleProperty("channel").getOrElse("central"),
+        ws.versions.workspace.bom
+            .get(),
+    )
+
 dependencies {
+    compileOnly(platform(workspaceBomPlatform))
+    testImplementation(platform(workspaceBomPlatform))
+
     implementation(kotlin("stdlib-jdk8"))
 
     testImplementation(kotlin("test-junit5"))

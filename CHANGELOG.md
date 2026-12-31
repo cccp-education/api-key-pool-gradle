@@ -14,8 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   through a single plugin id; `publishing` and `hygiene` remain explicit, and
   `hygieneConventions` stays unchanged.
 - Refreshed dependency locks (`gradle.lockfile`) for `library`-convention test
-  dependencies and the `workspace-bom 0.0.278` platform (junit 5.12.2,
+  dependencies and the `workspace-bom 0.279` platform (junit 5.12.2,
   assertj 3.27.7).
+- Aligned the workspace catalogue pin on `0.0.279`, derived the BOM platform
+  from the channel-aware `WorkspaceCatalogCoordinates.workspaceBomNotation`
+  helper, and durably activated `verifyWorkspaceBomPin` and
+  `verifyCentralPortalCentralized` in `gradle.properties`.
 
 ### Added
 
