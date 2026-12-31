@@ -44,4 +44,5 @@ reste `0.0.2`), sans publication, sans tag ni train.
 == Bilan
 
 * Aucun bump/publication/tag/train, zéro secret, zéro Python ; surface
-  consommateur **non** ; CI `lint.yml` manuel à déclencher après push.
+  consommateur **non** ; CI `lint.yml` manuel run **`52877774097`** **success**
+  (commit `f778003`).
