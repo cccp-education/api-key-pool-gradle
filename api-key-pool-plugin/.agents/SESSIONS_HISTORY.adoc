@@ -118,3 +118,5 @@ surface consommateur non modifiée. Rapport `.agents/sessions/018-nmcp-centraliz
 
 Titre:: Rollout catalogue workspace 0.0.281 + settings plugin 0.0.62
 Catalogue `0.0.281` + settings plugin `education.cccp.build.workspace` `0.0.62` ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`) ; `verifyWorkspaceBomPin` (`WORKSPACE BOM PIN OK: expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; compiles VERTS ; CI verte ; aucun bump/publication/tag ; surface consommateur **non** modifiée. Rapport `.agents/sessions/020-rollout-bom-0.0.281.adoc`.
+
+[2027-01-02] Session 021 — **Renommage façade conventions `borough` → `components`* : `build.gradle.kts` plugin id `education.cccp.build.components.plugin`/`.components.library`, `CHANGELOG.md` aligné ; aucun code/test modifié ; aucun bump/publication/tag ; surface artefact non modifiée. Rapport `.agents/sessions/021-components-facade-rename.adoc`.

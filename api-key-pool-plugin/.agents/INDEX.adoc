@@ -1,4 +1,6 @@
 = INDEX — Api Key Pool
+
+_Derniere mise a jour_ : 2027-01-02 — Session 021 — **Renommage façade conventions `borough` → `components`** : `education.cccp.build.components.plugin`/`.components.library` dans `build.gradle.kts`, `CHANGELOG.md` aligné ; aucun bump/publication/tag ; surface artefact **non** ; rapport `.agents/sessions/021-components-facade-rename.adoc`.
 :toc:
 
 _Règles absolues_ : voir `AGENT.adoc`

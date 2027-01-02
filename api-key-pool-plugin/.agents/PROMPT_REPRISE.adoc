@@ -1,51 +1,18 @@
-= PROMPT_REPRISE — api-key-pool-plugin
-:session: 020
-:date: 2026-12-31
-:etat: ✅ S-020 — rollout catalogue workspace `0.0.281` + settings plugin `education.cccp.build.workspace` `0.0.62` ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`) ; gardes et compiles VERTS ; CI verte ; aucun bump/publication/tag.
+= PROMPT_REPRISE — api-key-pool-plugin — Session 021 (close) → 22
+:session: 021
+:date: 2027-01-02
+:etat: ✅ S-021 — Renommage façade conventions `borough` → `components` : `education.cccp.build.components.plugin` / `.components.library` dans `build.gradle.kts` ; `CHANGELOG.md` aligné ; aucun bump/publication/tag ; surface artefact **non**
+:epic_actif: aucun
+:epic_suivant: instruction pilote
 
-== Session 020 — rollout catalogue 0.0.281 + settings plugin 0.0.62 (2026-12-31)
+== Session 021 — Renommage façade components (2027-01-02)
 
-* `api-key-pool-plugin/settings.gradle.kts` : catalogue workspace `0.0.281`, settings plugin `education.cccp.build.workspace` `0.0.62` ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`).
-* Gardes vertes : `verifyWorkspaceBomPin` (`WORKSPACE BOM PIN OK: expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` ; `compileKotlin compileTestKotlin` VERTS ; `CHANGELOG.md` mis à jour.
-* CI verte. Aucun bump/publication/tag, aucun test local. Rapport `.agents/sessions/020-rollout-bom-0.0.281.adoc`.
-
-== Session 019 — CNV-HYG-3 rollout (2026-12-31)
-
-* `api-key-pool-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source conventions ; `build.gradle.kts` : `hygiene` (`actionsPinned`/`changelog`/`evals`).
-* `CHANGELOG.md` racine ; action `.github/actions/checkout-conventions-source/action.yml` ; `lint.yml` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
-* Gates locales `--offline` : `compileKotlin compileTestKotlin ktlintCheck` VERT ; `verifyActionsPinned` (2 files, 5 uses, 0 warning), `verifyChangelogEntry`, `verifyEvals` VERT. Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**.
-* Rapport `.agents/sessions/019-cnv-hyg-3-source-rollout.adoc`.
-:epic_actif: aucun (maintenance)
-:epic_suivant: rien de bloquant (dormant).
-
-== Session 018 — CNV-25 : Central Portal (nmcp) centralized (2026-12-30)
-
-* `settings.gradle.kts` : `id("com.gradleup.nmcp.settings")` retiré, blocs `globalProps` et
-  `nmcpSettings { centralPortal { ... } }` retirés, `education.cccp.build.workspace`
-  `0.0.57 → 0.0.61` ; `workspaceConventions` inchangé (catalogue `0.0.268`).
-* Gates locales : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `checkKotlinAbi`,
-  `verifyCentralPortalCentralized` VERTS (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`).
-* Aucun bump/publication/tag ; surface consommateur modifiée ? **non**.
-* Rapport `.agents/sessions/018-nmcp-centralized-rollout.adoc`.
-
-== Etat (S-017, 2026-12-29)
-
-* `build.gradle.kts` : `id("education.cccp.build.quality")` ajoute aux plugins
-  `.publishing` et `.lint` (conventions 0.0.57, ids sans version).
-* Explicit API strict : visibilite `public` explicite sur les declarations
-  publiques des 7 fichiers `src/main/kotlin` ; aucun changement de comportement.
-* `api/api-key-pool.api` genere par `updateKotlinAbi` et commite.
-* `gradle.lockfile` + `settings-gradle.lockfile` generes par
-  `dependencies --write-locks` et commites.
-* Version publiee inchangee `0.0.2` ; aucun bump, aucune publication.
-* Preuves locales : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
-  `checkKotlinAbi` VERTS (Local = Build). `functionalTest` absent,
-  `validatePlugins` absent (librairie pure N0).
-* `surface consommateur modifiee ? non`.
+* `build.gradle.kts` : `education.cccp.build.components.plugin` / `.components.library` (ex-`borough.*`), commentaires alignés.
+* `CHANGELOG.md` : référence plugin id alignée.
+* Aucun code métier ni test modifié ; aucun test local ; aucun bump/publication/tag ; surface artefact **non**.
+* Rapport `.agents/sessions/021-components-facade-rename.adoc`.
 
 == Rappels
 
-* Local = Build, Tests = CI (aucune suite lancee en local).
-* CI manuelle : `gh workflow run lint.yml --repo cccp-education/api-key-pool-gradle`.
-* Rapport de session : `.agents/sessions/017-cnv-21-4-quality-adoption.adoc`.
-* Gouvernance transverse : `AGENTS.adoc` (Publication canal dual, 2026-11-30).
+- Local = Build, Tests = CI ; zéro secret.
+- GBL-022 D22.7 : aucune publication/bump/tag sans instruction pilote.

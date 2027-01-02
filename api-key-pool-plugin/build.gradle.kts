@@ -1,9 +1,9 @@
 import build.workspace.WorkspaceCatalogCoordinates
 
 plugins {
-    // CNV-27 — ergonomic borough facade: library, quality, lint and kover
+    // CNV-27 — ergonomic components facade: library, quality, lint and kover
     // composed from the conventions source tree.
-    id("education.cccp.build.borough.library")
+    id("education.cccp.build.components.library")
     id("education.cccp.build.publishing")
     // CNV-HYG-3 — engineering hygiene convention resolved from the conventions
     // source tree (see `settings.gradle.kts` source substitution).
